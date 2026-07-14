@@ -1,46 +1,122 @@
-# CineMatch
+# 🎬 CineMatch
 
-A movie recommendation web app built to practice OOP, Data Structures &
-Algorithms (DSA), and Design & Analysis of Algorithms (DAA). ML comes later.
+CineMatch is a movie recommendation system built with **Python** and **Flask** to practice **Object-Oriented Programming (OOP)**, **Data Structures & Algorithms (DSA)**, and **Design & Analysis of Algorithms (DAA)**. Instead of using machine learning libraries, the current version focuses on implementing a recommendation engine using fundamental algorithms and data structures. Machine learning-based recommendations will be added in future versions.
 
-## How the recommendation works (v1)
+---
 
-1. **Taste profile**: count up the genres of everything a user has watched.
-2. **Similarity**: compare every unwatched movie's genres to that taste
-   profile using cosine similarity (`engine/similarity.py`).
-3. **Greedy top-K selection**: use a heap to pick the highest-scoring
-   movies without sorting the entire dataset (`engine/ranking.py`).
+## ✨ Features
 
-This is content-based filtering. Collaborative filtering (using
-MovieLens's ratings.csv - "users like you also liked...") and real ML
-are planned for later phases.
+* User registration and login
+* Browse and search movies
+* Personalized movie recommendations
+* Save movies to a personal watchlist
+* User profile management
+* Responsive web interface built with Flask
 
-## Setup
+---
 
-1. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
+## 🧠 How the Recommendation Engine Works
 
-2. Download the dataset: go to
-   https://grouplens.org/datasets/movielens/ and download **ml-latest-small**
-   (~100,000 ratings, ~9,000 movies - small enough to be fast, big enough
-   to be meaningful).
+The current version uses a **content-based filtering** approach.
 
-3. Unzip it and copy `movies.csv` (and `ratings.csv`, for later) into the
-   `data/` folder here.
+1. **Build a Taste Profile**
+   The application analyzes the genres of movies a user has watched and creates a preference profile based on genre frequency.
 
-4. Run the app:
-   ```
-   python main.py
-   ```
+2. **Measure Similarity**
+   Every unseen movie is compared with the user's taste profile using **Cosine Similarity** to calculate how closely it matches the user's interests.
 
-5. Open `http://localhost:5000` in your browser.
+3. **Rank Recommendations**
+   A **Heap (Priority Queue)** is used to efficiently retrieve the highest-scoring recommendations without sorting the entire dataset.
 
-## Project structure
+This implementation demonstrates practical applications of algorithms and data structures before introducing machine learning techniques.
 
-- `models/` - OOP classes: `Movie`, `User`, `Rating`
-- `engine/` - the algorithmic core: similarity, ranking, search, recommender
-- `utils/` - CSV loading, JSON storage for accounts, input validation
-- `templates/` + `static/` - the Flask web pages
-- `data/` - put `movies.csv` here (not committed to git)
+---
+
+## 🛠️ Technologies Used
+
+* Python
+* Flask
+* HTML
+* CSS
+* CSV Data Processing
+* Object-Oriented Programming (OOP)
+
+---
+
+## 📁 Project Structure
+
+```text
+CineMatch/
+│
+├── engine/             # Recommendation algorithms
+├── models/             # Movie, User and Rating classes
+├── utils/              # Data loading and validation
+├── templates/          # HTML templates
+├── static/             # CSS files
+├── data/               # MovieLens dataset
+├── main.py             # Application entry point
+└── requirements.txt
+```
+
+---
+
+## 🚀 Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/arfakamranbutt/CineMatch.git
+cd CineMatch
+```
+
+Install the required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
+python main.py
+```
+
+Open your browser and visit:
+
+```
+http://localhost:5000
+```
+
+---
+
+## 📚 Algorithms & Data Structures
+
+This project applies several core Computer Science concepts, including:
+
+* Cosine Similarity
+* Heap (Priority Queue)
+* Greedy Top-K Selection
+* Dictionaries (Hash Maps)
+* Lists
+* Object-Oriented Programming
+* CSV Parsing
+
+---
+
+## 🔮 Future Improvements
+
+* Collaborative filtering using user ratings
+* Machine learning recommendation models
+* Hybrid recommendation system
+* Movie posters and metadata integration
+* Advanced filtering and search
+* Performance optimization for larger datasets
+
+---
+
+## 👩‍💻 Author
+
+**Arfa Kamran**
+BS Computer Science Student
+
+GitHub: https://github.com/arfakamranbutt
