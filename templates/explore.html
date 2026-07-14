@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Explore</h1>
+
+<form method="GET" class="search-bar">
+  <input type="text" name="q" placeholder="Search movies..." value="{{ query }}">
+  <button type="submit">Search</button>
+</form>
+
+<div class="genre-filters">
+  {% for g in genres %}
+    <a href="{{ url_for('explore', genre=g) }}" class="tag {% if g == selected_genre %}active{% endif %}">{{ g }}</a>
+  {% endfor %}
+</div>
+
+<div class="movie-grid">
+  {% for m in movies %}
+    <div class="movie-card">
+      <h3>{{ m.title }}{% if m.year %} ({{ m.year }}){% endif %}</h3>
+      <p>{{ m.genres | join(', ') }}</p>
+      <a href="{{ url_for('add_to_list', movie_id=m.movie_id) }}">+ Add to List</a>
+    </div>
+  {% else %}
+    <p class="muted">No movies found.</p>
+  {% endfor %}
+</div>
+{% endblock %}

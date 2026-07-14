@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Welcome back, {{ user.username }} 👋</h1>
+
+<section>
+  <h2>Your Taste</h2>
+  <div class="genre-tags">
+    {% for g in top_genres %}
+      <span class="tag">{{ g }}</span>
+    {% else %}
+      <p class="muted">Watch a few movies to build your taste profile.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Recently Watched</h2>
+  <div class="movie-grid">
+    {% for m in recently_watched %}
+      <div class="movie-card">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.genres | join(', ') }}</p>
+      </div>
+    {% else %}
+      <p class="muted">Nothing watched yet — add movies from Explore.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Recommended For You</h2>
+  <div class="movie-grid">
+    {% for m in recommendations %}
+      <div class="movie-card">
+        <h3>{{ m.title }}</h3>
+        <p>{{ m.genres | join(', ') }}</p>
+        <a href="{{ url_for('add_to_list', movie_id=m.movie_id) }}">+ Add to List</a>
+      </div>
+    {% else %}
+      <p class="muted">No recommendations yet — mark a few movies watched first.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

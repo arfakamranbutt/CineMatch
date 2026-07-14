@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>My List</h1>
+<div class="list-items">
+  {% for movie, watched in items %}
+    <div class="list-row">
+      <a href="{{ url_for('toggle_watched', movie_id=movie.movie_id) }}" class="checkbox-link">
+        <input type="checkbox" {% if watched %}checked{% endif %} onclick="return false;">
+      </a>
+      <span class="{% if watched %}watched{% endif %}">{{ movie.title }}</span>
+      <span class="muted">{{ movie.genres | join(', ') }}</span>
+    </div>
+  {% else %}
+    <p class="muted">Your list is empty. Add movies from Explore.</p>
+  {% endfor %}
+</div>
+{% endblock %}

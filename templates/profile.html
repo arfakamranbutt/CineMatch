@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ user.username }}'s Profile</h1>
+
+<section>
+  <h2>Top Genres</h2>
+  <div class="genre-tags">
+    {% for g in top_genres %}
+      <span class="tag">{{ g }}</span>
+    {% else %}
+      <p class="muted">No taste data yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>Recently Watched</h2>
+  <ul class="plain-list">
+    {% for m in recently_watched %}
+      <li>{{ m.title }}</li>
+    {% else %}
+      <li class="muted">Nothing watched yet.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}
