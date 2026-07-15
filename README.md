@@ -118,5 +118,3 @@ This project applies several core Computer Science concepts, including:
 
 **Arfa Kamran**
 BS Computer Science Student
-
-GitHub: https://github.com/arfakamranbutt
